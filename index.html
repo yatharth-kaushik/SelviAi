@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Selvi — AI by ΨK</title>
+<link rel="shortcut icon" href="lava-lamp-like-s-0ssb74egkgtyn6ij-removebg-preview.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="bg-cv"></canvas>
+<div id="scan"></div>
+
+<div id="app">
+  <aside id="sb">
+    <div class="sbl">
+      <div class="orb-wrap">
+        <canvas id="orb-cv" width="46" height="46"></canvas>
+        <div class="s-gl">S</div>
+      </div>
+      <div class="lt">
+        <h1>SELVI</h1>
+        <div class="st"><span class="od"></span>GROQ · ONLINE</div>
+      </div>
+    </div>
+
+    <div class="nc"><button class="ncb" onclick="newChat()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
+      NEW CONVERSATION
+    </button></div>
+
+    <div class="slbl">Navigation</div>
+    <div class="ni active"><span class="nic">💬</span>Chat</div>
+    <div class="ni"><span class="nic">✦</span>Explore</div>
+    <div class="ni"><span class="nic">◈</span>History</div>
+    <div class="ni"><span class="nic">⊙</span>Settings</div>
+
+    <div class="slbl" style="margin-top:8px">Model</div>
+    <div class="ml" id="ml"></div>
+
+    <div class="yk">
+      <div class="ykb">
+        <svg viewBox="0 0 36 36" fill="none">
+          <polygon points="18,1 33,9.5 33,26.5 18,35 3,26.5 3,9.5" stroke="#e8b86d" stroke-width="1" fill="rgba(232,184,109,.04)"/>
+          <path d="M9 7L18 18M27 7L18 18M18 18L18 29" stroke="#ff6640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 14L28 8" stroke="#e8b86d" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+          <path d="M21 22L28 28" stroke="#e8b86d" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+          <circle cx="18" cy="18" r="2" fill="#ffb347" opacity=".9"/>
+          <circle cx="18" cy="18" r="1" fill="#fff" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="ykt">
+        <div class="yn">ΨK · ARCHITECT</div>
+        <div class="yr">yatharth kaushik</div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="mn">
+    <div id="tb">
+      <div class="tbl">
+        <div id="ctitle">NEW SESSION</div>
+        <div class="mchip" id="mchip">openai/gpt-oss-120b</div>
+      </div>
+      <div class="tbr">
+        <button class="tbb stp" onclick="stopSpeech()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Stop
+        </button>
+        <button class="tbb von" id="vbtn" onclick="toggleVoice()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Voice ON
+        </button>
+      </div>
+    </div>
+
+    <div id="ca">
+      <div class="ci" id="ci">
+        <div id="wlc">
+          <div class="worb">S</div>
+          <div class="wtitle">SELVI</div>
+          <div class="wsub">Powered by Groq — Built to think fast</div>
+          <div class="wchips">
+            <div class="wchip" onclick="qs(this)">✦ What can you do?</div>
+            <div class="wchip" onclick="qs(this)">◈ Explain quantum computing</div>
+            <div class="wchip" onclick="qs(this)">⊙ Write me a poem</div>
+            <div class="wchip" onclick="qs(this)">✧ Roast my code</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="is">
+      <div class="iw">
+        <div class="io" id="io">
+          <textarea id="ui" placeholder="Ask Selvi anything…" rows="1"
+            oninput="ar(this)" onkeydown="hk(event)"></textarea>
+          <button id="sb2" onclick="send()">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="ifoot">
+          <span class="hint">↵ SEND &nbsp;·&nbsp; ⇧↵ NEW LINE &nbsp;·&nbsp; CONTEXT REMEMBERED</span>
+          <span class="hint" id="mc">0 MESSAGES</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
