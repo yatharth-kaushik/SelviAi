@@ -1518,6 +1518,7 @@ function runLandingIntro() {
   const dlg = document.getElementById('land-dialogue');
   const card = document.getElementById('land-auth-card');
   const skipBtn = document.getElementById('skip-intro-btn');
+  const soundHint = document.getElementById('sound-hint-pill');
   if (!dlg || !card) return;
 
   introTimers.forEach(clearTimeout);
@@ -1526,6 +1527,7 @@ function runLandingIntro() {
   introFinished = false;
   card.hidden = true;
   if (skipBtn) skipBtn.hidden = false;
+  if (soundHint) soundHint.hidden = true;
 
   let currentIdx = 0;
 
@@ -1565,14 +1567,17 @@ function runLandingIntro() {
     const p = audio.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
+        if (soundHint) soundHint.hidden = true;
         if (!introFinished) setOrbState('speaking');
       }).catch(() => {
-        // Browser autoplay policy blocked before first user interaction: silently resume on first tap/key
+        // Browser autoplay blocked before first user interaction: show subtle hint & resume on first tap/key
         setOrbState('idle');
+        if (soundHint) soundHint.hidden = false;
         const resumeOnGesture = () => {
           document.removeEventListener('pointerdown', resumeOnGesture);
           document.removeEventListener('touchstart', resumeOnGesture);
           document.removeEventListener('keydown', resumeOnGesture);
+          if (soundHint) soundHint.hidden = true;
           if (!introFinished) playStep(currentIdx);
         };
         document.addEventListener('pointerdown', resumeOnGesture, { once: true });
@@ -1598,10 +1603,12 @@ function finishLandingIntro() {
   const actor = document.getElementById('selvi-actor');
   const card = document.getElementById('land-auth-card');
   const skipBtn = document.getElementById('skip-intro-btn');
+  const soundHint = document.getElementById('sound-hint-pill');
 
   const beforeLeft = actor ? actor.getBoundingClientRect().left : 0;
   if (card) card.hidden = false;
   if (skipBtn) skipBtn.hidden = true;
+  if (soundHint) soundHint.hidden = true;
 
   if (actor) {
     const afterLeft = actor.getBoundingClientRect().left;

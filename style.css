@@ -176,6 +176,16 @@ body.theme-light .bg-ribbons{opacity:.82}
 }
 .land-dialogue.fade-out{opacity:0;transform:translateY(-10px)}
 .land-dialogue.fade-in{opacity:1;transform:translateY(0)}
+.sound-hint-pill{
+  margin-top:6px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  background:var(--pill-bg);border:1px solid var(--border-strong);
+  color:var(--text-muted);font-size:12.5px;font-weight:500;letter-spacing:.01em;
+  backdrop-filter:blur(12px);transition:transform .2s ease,border-color .2s ease,color .2s ease;
+  animation:hintPulse 2s ease-in-out infinite;
+}
+.sound-hint-pill:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
+.sound-hint-pill[hidden]{display:none}
+@keyframes hintPulse{0%,100%{opacity:.78}50%{opacity:1}}
 
 /* Glassmorphic Sign Up / Login Card */
 .auth-card{
