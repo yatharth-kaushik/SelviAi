@@ -502,7 +502,7 @@ async function speak(text, force = false, onAudioStart = null) {
   const myToken = ++speakToken;
   ttsAbort = new AbortController();
   isSpeaking = true;
-  setOrbState('speaking');
+  setOrbState('thinking');
 
   try {
     const res = await fetch('/api/tts', {
@@ -524,6 +524,14 @@ async function speak(text, force = false, onAudioStart = null) {
     const url = URL.createObjectURL(blob);
     currentAudio = new Audio(url);
     startAudioVisualizer(currentAudio);
+    let started = false;
+    const markSpeaking = () => {
+      if (started || myToken !== speakToken) return;
+      started = true;
+      setOrbState('speaking');
+      onAudioStart?.();
+    };
+    currentAudio.onplaying = markSpeaking;
     currentAudio.onended = () => {
       URL.revokeObjectURL(url);
       currentAudio = null;
@@ -532,10 +540,10 @@ async function speak(text, force = false, onAudioStart = null) {
     currentAudio.onerror = () => {
       URL.revokeObjectURL(url);
       currentAudio = null;
-      if (myToken === speakToken) fallbackBrowserSpeak(plain, onAudioStart);
+      if (myToken === speakToken) fallbackBrowserSpeak(plain, started ? null : onAudioStart);
     };
-    onAudioStart?.();
     await currentAudio.play();
+    markSpeaking();
   } catch (err) {
     if (err?.name === 'AbortError' || myToken !== speakToken) {
       onAudioStart?.();
@@ -546,9 +554,8 @@ async function speak(text, force = false, onAudioStart = null) {
 }
 
 function fallbackBrowserSpeak(plain, onAudioStart = null) {
-  onAudioStart?.();
   const syn = window.speechSynthesis;
-  if (!syn) { onSpeechFinished(); return; }
+  if (!syn) { onAudioStart?.(); onSpeechFinished(); return; }
   syn.cancel();
   const hasHindi = /[\u0900-\u097F]/.test(plain);
   const voices = syn.getVoices();
@@ -561,10 +568,19 @@ function fallbackBrowserSpeak(plain, onAudioStart = null) {
   if (pick) ut.voice = pick;
   ut.lang = hasHindi ? 'hi-IN' : 'en-IN';
   ut.rate = settings.rate === '+15%' ? 1.15 : settings.rate === '-10%' ? 0.9 : 1.0;
+  let started = false;
+  const markStarted = () => {
+    if (started) return;
+    started = true;
+    setOrbState('speaking');
+    onAudioStart?.();
+  };
+  ut.onstart = markStarted;
   ut.onend = onSpeechFinished;
-  ut.onerror = onSpeechFinished;
+  ut.onerror = () => { markStarted(); onSpeechFinished(); };
   document.documentElement.style.setProperty('--audio-level', '0.45');
   syn.speak(ut);
+  setTimeout(markStarted, 250);
 }
 
 function stopSpeech(silent = false) {
@@ -1539,8 +1555,11 @@ function runLandingIntro() {
     const audio = introAudios[idx];
     try { audio.currentTime = 0; } catch (_) {}
     activeIntroAudio = audio;
-    setOrbState('speaking');
+    setOrbState('thinking');
 
+    audio.onplaying = () => {
+      if (!introFinished) setOrbState('speaking');
+    };
     audio.onended = () => {
       if (!introFinished) playStep(idx + 1);
     };
@@ -1549,6 +1568,7 @@ function runLandingIntro() {
     if (p && typeof p.then === 'function') {
       p.then(() => {
         if (soundHint) soundHint.hidden = true;
+        if (!introFinished) setOrbState('speaking');
       }).catch(() => {
         // Browser autoplay blocked before first user interaction: show subtle hint & resume on first tap/key
         setOrbState('idle');
