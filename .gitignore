@@ -1,0 +1,7 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.vscode/
+pinky_girl_chibi.glb
+avatar3d.js

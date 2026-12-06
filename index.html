@@ -4,111 +4,325 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Selvi — AI by ΨK</title>
-<link rel="shortcut icon" href="lava-lamp-like-s-0ssb74egkgtyn6ij-removebg-preview.png" type="image/x-icon">
+<link rel="shortcut icon" href="Selvi-favicon-leaf-S-preview.png" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
-<body>
+<body class="theme-dark">
 
-<div id="cur"></div>
-<div id="cur-ring"></div>
-<canvas id="bg-cv"></canvas>
-<div id="scan"></div>
+<!-- Ambient Background Layers -->
+<div class="bg-stars" aria-hidden="true"></div>
+<svg class="bg-ribbons" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-60,560 C280,410 660,640 1260,260" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="3.5"/>
+  <path d="M-60,210 C380,360 760,90 1260,360" fill="none" stroke="rgba(129,140,248,0.28)" stroke-width="2"/>
+</svg>
 
-<div id="app">
-  <aside id="sb">
-    <div class="sbl">
-      <div class="orb-wrap">
-        <canvas id="orb-cv" width="46" height="46"></canvas>
-        <div class="s-gl">S</div>
+<!-- 1. LANDING / STARTING PAGE -->
+<section id="landing">
+  <div class="land-inner">
+    <header class="land-nav">
+      <div class="brand-lockup">
+        <div class="brand-star yantra-badge">
+          <svg width="26" height="26" viewBox="0 0 72 72" fill="none">
+            <circle cx="36" cy="36" r="32" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="4 3" class="yantra-spin"/>
+            <circle cx="36" cy="36" r="26" stroke="#f472b6" stroke-width="1.1" stroke-dasharray="2 4" class="yantra-rev"/>
+            <polygon points="36,9 58,48 14,48" stroke="#f472b6" stroke-width="1.8" fill="rgba(244,114,182,0.14)"/>
+            <polygon points="36,63 58,24 14,24" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.14)"/>
+            <polygon points="36,18 50,43 22,43" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
+            <circle cx="36" cy="36" r="3.4" fill="#fbbf24" class="bindu-pulse"/>
+          </svg>
+        </div>
+        <span class="brand-name">SELVI</span>
       </div>
-      <div class="lt">
-        <h1>SELVI</h1>
-        <div class="st"><span class="od"></span>GROQ · ONLINE</div>
+      <div class="land-actions">
+        <button class="pill-badge" id="skip-intro-btn" onclick="finishLandingIntro()" style="cursor:pointer">Skip Intro →</button>
+        <button class="theme-seg" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span class="t-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="t-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Cinematic Stage: Selvi Center Intro -> Glides Left -> Auth Card Appears Right -->
+    <div class="land-stage" id="land-stage">
+      <div class="selvi-actor" id="selvi-actor">
+        <div class="orb-stage orb-lg" data-orb-slot="landing"></div>
+        <div id="land-dialogue" class="land-dialogue"></div>
+      </div>
+
+      <!-- Auth Card (Appears after Selvi glides to side) -->
+      <div class="auth-card" id="land-auth-card" hidden>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+          <button type="button" class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login Form (Google Password Manager Compatible) -->
+        <form id="form-login" class="auth-form" method="post" action="javascript:void(0)" onsubmit="handleLoginSubmit(event)">
+          <div class="auth-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required/>
+          </div>
+          <div class="auth-field">
+            <label for="login-pass">Password</label>
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required/>
+          </div>
+          <div id="login-err" class="auth-err"></div>
+          <button type="submit" class="cta-btn lg auth-submit">Login →</button>
+        </form>
+
+        <!-- Sign Up Form (Google Password Manager Compatible) -->
+        <form id="form-signup" class="auth-form" method="post" action="javascript:void(0)" onsubmit="handleSignupSubmit(event)" hidden>
+          <div class="auth-field">
+            <label for="su-email">Email</label>
+            <input id="su-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required/>
+          </div>
+          <div class="auth-field">
+            <label for="su-pass">Create Password</label>
+            <input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Minimum 6 characters" required/>
+          </div>
+          <div class="auth-field">
+            <label for="su-confirm">Confirm Password</label>
+            <input id="su-confirm" name="confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Re-enter password" required/>
+          </div>
+          <div id="su-err" class="auth-err"></div>
+          <button type="submit" class="cta-btn lg auth-submit">Sign Up →</button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <button type="button" class="ghost-btn lg auth-google" onclick="triggerGoogleSignIn()">
+          <span class="g-badge">G</span>
+          <span>Continue with Google</span>
+        </button>
+
+        <button type="button" class="auth-guest" onclick="enterApp()">Continue as Guest →</button>
       </div>
     </div>
 
-    <div class="nc"><button class="ncb" onclick="newChat()">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
-      NEW CONVERSATION
-    </button></div>
+    <footer class="land-foot">
+      <span class="mono-dim">ΨK · ARCHITECT — yatharth kaushik</span>
+      <span class="mono-dim">Built for speed, clarity &amp; privacy</span>
+    </footer>
+  </div>
+</section>
 
-    <div class="slbl">Navigation</div>
-    <div class="ni active"><span class="nic">💬</span>Chat</div>
-    <div class="ni"><span class="nic">✦</span>Explore</div>
-    <div class="ni"><span class="nic">◈</span>History</div>
-    <div class="ni"><span class="nic">⊙</span>Settings</div>
+<!-- 2. MAIN WORKSPACE -->
+<div id="app" hidden>
+  <div id="rail-backdrop" onclick="toggleMobileRail(false)"></div>
 
-    <div class="slbl" style="margin-top:8px">Model</div>
-    <div class="ml" id="ml"></div>
+  <!-- Slim Icon-Only Left Rail (Matches both reference images) -->
+  <aside id="rail">
+    <button class="rail-top-btn" onclick="backToLanding()" title="Selvi — Home">
+      <svg width="28" height="28" viewBox="0 0 72 72" fill="none">
+        <circle cx="36" cy="36" r="32" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="4 3" class="yantra-spin"/>
+        <circle cx="36" cy="36" r="26" stroke="#f472b6" stroke-width="1.1" stroke-dasharray="2 4" class="yantra-rev"/>
+        <polygon points="36,9 58,48 14,48" stroke="#f472b6" stroke-width="1.8" fill="rgba(244,114,182,0.14)"/>
+        <polygon points="36,63 58,24 14,24" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.14)"/>
+        <polygon points="36,18 50,43 22,43" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
+        <circle cx="36" cy="36" r="3.4" fill="#fbbf24" class="bindu-pulse"/>
+      </svg>
+    </button>
 
-    <div class="yk">
-      <div class="ykb">
-        <svg viewBox="0 0 36 36" fill="none">
-          <polygon points="18,1 33,9.5 33,26.5 18,35 3,26.5 3,9.5" stroke="#e8b86d" stroke-width="1" fill="rgba(232,184,109,.04)"/>
-          <path d="M9 7L18 18M27 7L18 18M18 18L18 29" stroke="#ff6640" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M21 14L28 8" stroke="#e8b86d" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
-          <path d="M21 22L28 28" stroke="#e8b86d" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
-          <circle cx="18" cy="18" r="2" fill="#ffb347" opacity=".9"/>
-          <circle cx="18" cy="18" r="1" fill="#fff" opacity=".6"/>
-        </svg>
-      </div>
-      <div class="ykt">
-        <div class="yn">ΨK · ARCHITECT</div>
-        <div class="yr">yatharth kaushik</div>
-      </div>
-    </div>
+    <nav class="rail-nav">
+      <button class="rail-btn active" onclick="newChat(); toggleMobileRail(false)" title="Chat">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button class="rail-btn" onclick="openDrawer('explore'); toggleMobileRail(false)" title="Explore Personas">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+      <button class="rail-btn" onclick="exportChatMarkdown(); toggleMobileRail(false)" title="Export Chat (.md)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+      <button class="rail-btn" onclick="openDrawer('settings'); toggleMobileRail(false)" title="Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </nav>
+
+    <button class="rail-yk" id="rail-user-btn" onclick="openDrawer('profile')" title="Profile">
+      <img id="rail-user-img" class="rail-user-img" alt="" hidden/>
+      <span id="rail-user-txt">ΨK</span>
+    </button>
   </aside>
 
+  <!-- Main Content -->
   <main id="mn">
-    <div id="tb">
+    <!-- Top Bar -->
+    <header id="tb">
       <div class="tbl">
-        <div id="ctitle">NEW SESSION</div>
-        <div class="mchip" id="mchip">openai/gpt-oss-120b</div>
+        <button class="icon-pill mobile-menu-btn" onclick="toggleMobileRail(true)" aria-label="Open menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="brand-name sm only-dark-inline">SELVI</span>
+        <span class="pill-badge only-dark-inline" id="user-pill">
+          <span class="dot-live" id="user-dot"></span>
+          <span id="user-badge">Groq · Online</span>
+        </span>
       </div>
+
       <div class="tbr">
-        <button class="tbb stp" onclick="stopSpeech()">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Stop
-        </button>
-        <button class="tbb von" id="vbtn" onclick="toggleVoice()">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Voice ON
+        <div class="model-drop-wrap" id="model-drop-wrap">
+          <button class="pill-btn" id="model-pill" onclick="toggleModelMenu(event)" title="Select Model">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            <span id="mchip">GPT-OSS 120B</span>
+            <span class="chev">▾</span>
+          </button>
+          <div class="model-menu" id="model-menu" hidden></div>
+        </div>
+
+        <div class="pill-group">
+          <button class="pill-seg active" id="vbtn" onclick="toggleVoice()" title="Toggle Auto-Speak">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Voice</span>
+          </button>
+          <span class="sep">|</span>
+          <button class="pill-seg" id="live-btn" onclick="toggleLiveCall()" title="Live Hands-Free Talk Loop">Live</button>
+          <span class="sep">|</span>
+          <button class="pill-seg stop-seg" onclick="stopSpeech()" title="Stop Speaking">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          </button>
+        </div>
+
+        <button class="theme-seg" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span class="t-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="t-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
         </button>
       </div>
+    </header>
+
+    <!-- Active Chat Orb Header -->
+    <div id="active-orb-bar" hidden>
+      <div class="orb-stage orb-sm" data-orb-slot="chat"></div>
+      <div class="orb-eq" id="orb-eq" hidden>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="orb-state-lbl" id="orb-state-lbl">READY</div>
     </div>
 
+    <!-- Scrollable Chat / Welcome Stage -->
     <div id="ca">
       <div class="ci" id="ci">
         <div id="wlc">
-          <div class="worb">S</div>
-          <div class="wtitle">SELVI</div>
-          <div class="wsub">Powered by Groq — Built to think fast</div>
-          <div class="wchips">
-            <div class="wchip" onclick="qs(this)">✦ What can you do?</div>
-            <div class="wchip" onclick="qs(this)">◈ Explain quantum computing</div>
-            <div class="wchip" onclick="qs(this)">⊙ Write me a poem</div>
-            <div class="wchip" onclick="qs(this)">✧ Roast my code</div>
+          <!-- Left column in Dark Mode / Right column in Light Mode -->
+          <div class="wlc-left">
+            <h1 class="wlc-title" id="wlc-title">Welcome Back!</h1>
+            <p class="wlc-sub" id="wlc-sub">Ready to explore something amazing?</p>
+
+            <div class="wlc-grid">
+              <button class="qcard" onclick="quickPrompt('Help me solve a tricky problem step by step.')">
+                <span class="qico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span>Solve a Problem</span>
+              </button>
+              <button class="qcard" onclick="quickPrompt('Give me 5 creative and practical ideas.')">
+                <span class="qico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></span>
+                <span>Get Ideas</span>
+              </button>
+              <button class="qcard" onclick="quickPrompt('Explain a complex concept in simple Hindi and English.')">
+                <span class="qico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <span>Learn Something</span>
+              </button>
+              <button class="qcard" onclick="quickPrompt('Hey Selvi! Chalo thodi smart baat-cheet karte hain.')">
+                <span class="qico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span>Just Chat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right column in Dark Mode / Left column in Light Mode -->
+          <div class="wlc-right">
+            <div class="orb-stage orb-lg" data-orb-slot="welcome"></div>
+
+            <!-- Light Mode Floating Traits Card -->
+            <div class="light-traits">
+              <div class="lt-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Fast</span></div>
+              <div class="lt-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><span>Intelligent</span></div>
+              <div class="lt-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg><span>Limitless</span></div>
+            </div>
+
+            <!-- Dark Mode Current Model Card -->
+            <div class="model-status-card" onclick="cycleModel()" title="Click to switch model">
+              <div class="msc-top">
+                <span class="msc-label">Current Model</span>
+              </div>
+              <div class="msc-row">
+                <span class="msc-name" id="msc-name">GPT-OSS 120B</span>
+                <span class="msc-chev">▾</span>
+              </div>
+              <div class="msc-online"><span class="dot-live"></span> Online</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div id="is">
+    <!-- Floating Pill Composer -->
+    <footer id="is">
       <div class="iw">
-        <div class="io" id="io">
-          <textarea id="ui" placeholder="Ask Selvi anything…" rows="1"
-            oninput="ar(this)" onkeydown="hk(event)"></textarea>
-          <button id="sb2" onclick="send()">
-            <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <div id="slash-menu" hidden></div>
+        <div id="att-chip" hidden>
+          <span id="att-name"></span>
+          <button type="button" onclick="clearAttachment()" aria-label="Remove attachment">✕</button>
+        </div>
+
+        <div class="composer-row">
+          <div class="io" id="io">
+            <button class="comp-circle" type="button" onclick="newChat()" title="New Chat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <textarea id="ui" placeholder="Ask Selvi anything…" rows="1"
+              oninput="onComposerInput(this)" onkeydown="hk(event)"></textarea>
+            <input type="file" id="file-input" hidden accept=".txt,.md,.py,.js,.ts,.jsx,.tsx,.html,.css,.json,.csv,image/*"/>
+            <button class="comp-icon" type="button" onclick="document.getElementById('file-input').click()" title="Attach file or screenshot">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <button class="comp-icon" type="button" onclick="polishPrompt()" title="Polish prompt">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+            </button>
+            <button class="comp-circle mic-inner" id="mic-btn" type="button" onclick="toggleMic()" title="Voice Input">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </button>
+            <button id="sb2" type="button" onclick="send()" title="Send">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <!-- Floating Voice Card (Light Mode Exact Match) -->
+          <button class="voice-float-btn" id="mic-float-btn" type="button" onclick="toggleMic()" title="Tap to Speak">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            <span class="vf-wave"><i></i><i></i><i></i><i></i></span>
           </button>
         </div>
-        <div class="ifoot">
-          <span class="hint">↵ SEND &nbsp;·&nbsp; ⇧↵ NEW LINE &nbsp;·&nbsp; CONTEXT REMEMBERED</span>
-          <span class="hint" id="mc">0 MESSAGES</span>
-        </div>
       </div>
-    </div>
+    </footer>
   </main>
+</div>
+
+<!-- Slide-Over Drawer (Explore & Settings) -->
+<div id="drawer-backdrop" hidden onclick="closeDrawer()"></div>
+<aside id="drawer" hidden aria-modal="true" role="dialog">
+  <div class="drawer-head">
+    <h2 id="drawer-title">Settings</h2>
+    <button class="icon-pill" onclick="closeDrawer()" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<!-- Command Palette (Ctrl+K) -->
+<div id="cmd-backdrop" hidden onclick="closeCommandPalette()">
+  <div id="cmd-palette" onclick="event.stopPropagation()">
+    <input id="cmd-input" type="text" placeholder="Type a command (theme, model, voice, export, new)…" oninput="filterCommands(this.value)"/>
+    <div id="cmd-list"></div>
+  </div>
 </div>
 
 <script src="script.js"></script>
