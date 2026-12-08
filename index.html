@@ -63,57 +63,29 @@
 
       <!-- Auth Card (Appears after Selvi glides to side) -->
       <div class="auth-card" id="land-auth-card" hidden>
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
-          <button type="button" class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+        <div style="text-align:center">
+          <h2 style="font-family:var(--font-serif);font-size:24px;font-weight:700;margin-bottom:6px">Sign in to Selvi</h2>
+          <p style="font-size:12.5px;color:var(--text-2);line-height:1.5">Sign in with Google or jump straight in as a guest.</p>
         </div>
 
-        <!-- Login Form (Google Password Manager Compatible) -->
-        <form id="form-login" class="auth-form" method="post" action="javascript:void(0)" onsubmit="handleLoginSubmit(event)">
-          <div class="auth-field">
-            <label for="login-email">Email</label>
-            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required/>
-          </div>
-          <div class="auth-field">
-            <label for="login-pass">Password</label>
-            <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required/>
-          </div>
-          <div id="login-err" class="auth-err"></div>
-          <button type="submit" class="cta-btn lg auth-submit">Login →</button>
-        </form>
-
-        <!-- Sign Up Form (Google Password Manager Compatible) -->
-        <form id="form-signup" class="auth-form" method="post" action="javascript:void(0)" onsubmit="handleSignupSubmit(event)" hidden>
-          <div class="auth-field">
-            <label for="su-email">Email</label>
-            <input id="su-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required/>
-          </div>
-          <div class="auth-field">
-            <label for="su-pass">Create Password</label>
-            <input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Minimum 6 characters" required/>
-          </div>
-          <div class="auth-field">
-            <label for="su-confirm">Confirm Password</label>
-            <input id="su-confirm" name="confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Re-enter password" required/>
-          </div>
-          <div id="su-err" class="auth-err"></div>
-          <button type="submit" class="cta-btn lg auth-submit">Sign Up →</button>
-        </form>
-
-        <div class="auth-divider"><span>or</span></div>
-
-        <button type="button" class="ghost-btn lg auth-google" onclick="triggerGoogleSignIn()">
+        <button type="button" class="cta-btn lg auth-google" onclick="triggerGoogleSignIn()">
           <span class="g-badge">G</span>
           <span>Continue with Google</span>
         </button>
 
-        <button type="button" class="auth-guest" onclick="enterApp()">Continue as Guest →</button>
+        <div class="auth-divider"><span>or</span></div>
+
+        <button type="button" class="ghost-btn lg" style="justify-content:center" onclick="enterApp()">Continue as Guest →</button>
+
+        <p style="font-size:11.5px;color:var(--text-2);line-height:1.5;text-align:center;margin-top:4px;opacity:.9">
+          Chats &amp; sign-in details stay in browser memory and clear on refresh. Messages are sent to Groq (or your chosen AI provider) to generate replies.
+        </p>
       </div>
     </div>
 
     <footer class="land-foot">
       <span class="mono-dim">ΨK · ARCHITECT — yatharth kaushik</span>
-      <span class="mono-dim">Built for speed, clarity &amp; privacy</span>
+      <span class="mono-dim">Built for speed &amp; clarity · Browser-memory session</span>
     </footer>
   </div>
 </section>

@@ -1415,7 +1415,7 @@ function setupKeyGate(reasonMsg = '') {
       </div>
       <div id="kg-error"></div>
       <button type="submit" class="cta-btn lg">Continue to Selvi →</button>
-      <p class="kg-note"><strong>Privacy-First:</strong> Stored strictly in memory for this tab only.</p>
+      <p class="kg-note"><strong>Browser-Memory Only:</strong> Your key stays in this tab's memory (cleared on refresh) and requests go to your chosen provider.</p>
     </form>`;
   document.body.appendChild(gate);
 
@@ -1633,57 +1633,6 @@ function finishLandingIntro() {
       dlg.classList.add('fade-in');
     }, 280);
   }
-}
-
-function switchAuthTab(tab) {
-  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
-  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
-  document.getElementById('form-login').hidden = tab !== 'login';
-  document.getElementById('form-signup').hidden = tab !== 'signup';
-}
-
-async function saveToBrowserPasswordManager(email, password) {
-  try {
-    if (window.PasswordCredential && navigator.credentials?.store) {
-      const cred = new window.PasswordCredential({ id: email, password, name: email.split('@')[0] });
-      await navigator.credentials.store(cred);
-    }
-  } catch (_) {}
-}
-
-async function handleSignupSubmit(e) {
-  e.preventDefault();
-  const email = document.getElementById('su-email').value.trim();
-  const pass = document.getElementById('su-pass').value;
-  const confirm = document.getElementById('su-confirm').value;
-  const errEl = document.getElementById('su-err');
-  if (pass !== confirm) {
-    errEl.textContent = 'Passwords do not match.';
-    return;
-  }
-  errEl.textContent = '';
-  await saveToBrowserPasswordManager(email, pass);
-  const first = email.split('@')[0].replace(/[._-]+/g, ' ').split(' ')[0];
-  userProfile = { name: email, firstName: first.charAt(0).toUpperCase() + first.slice(1), email, picture: '' };
-  updateGreeting();
-  enterApp();
-}
-
-async function handleLoginSubmit(e) {
-  e.preventDefault();
-  const email = document.getElementById('login-email').value.trim();
-  const pass = document.getElementById('login-pass').value;
-  const errEl = document.getElementById('login-err');
-  if (!email || !pass) {
-    errEl.textContent = 'Please enter your email and password.';
-    return;
-  }
-  errEl.textContent = '';
-  await saveToBrowserPasswordManager(email, pass);
-  const first = email.split('@')[0].replace(/[._-]+/g, ' ').split(' ')[0];
-  userProfile = { name: email, firstName: first.charAt(0).toUpperCase() + first.slice(1), email, picture: '' };
-  updateGreeting();
-  enterApp();
 }
 
 document.addEventListener('DOMContentLoaded', () => {

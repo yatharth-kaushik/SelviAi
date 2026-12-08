@@ -1,119 +1,81 @@
 <div align="center">
 
-# 🔥 SELVI
+# ✨ SELVI v2.0
 
-### A little spark of intelligence, right in your browser.
+### A fast, voice-first AI companion — right in your browser.
 
-A fast, voice-enabled AI chat app with a dark, ember-inspired interface, powered by Groq.
-
-<img src="./lava-lamp-like-s-0ssb74egkgtyn6ij-removebg-preview.png" alt="Selvi logo" width="150">
+Dual-theme **Floating Orb UI**, **Swara (`hi-IN-SwaraNeural`) Hindi + English voice**, multi-provider support (**Groq · OpenAI · Gemini**), live **HTML/SVG `▶ Preview`**, and `Ctrl + K` command palette.
 
 ![HTML](https://img.shields.io/badge/HTML-structure-orange?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-visuals-blue?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-interactive-yellow?style=for-the-badge&logo=javascript&logoColor=black)
-![Groq](https://img.shields.io/badge/AI-Groq-f55036?style=for-the-badge)
+![CSS](https://img.shields.io/badge/CSS-Dual%20Theme-blue?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-yellow?style=for-the-badge&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Vercel%20API-Python%20Serverless-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 </div>
 
 ---
 
-## ✨ About Selvi
+## ✨ What's New in Selvi v2.0
 
-Selvi is a browser-based AI chat app built with HTML, CSS, and vanilla JavaScript. It sends chat requests directly to Groq and uses your browser’s speech features to read replies aloud.
+- **Dual-Theme Floating Orb UI:** Switch seamlessly between **Dark Cosmic Obsidian** and **Light Lavender-Ivory** with a Cyber Sri Yantra emblem and reactive audio-level orb states (`idle`, `thinking`, `speaking`, `listening`).
+- **Preloaded Cinematic Intro:** Plays pre-generated `hi-IN-SwaraNeural` MP3 audio (`assets/intro-1.mp3` – `intro-4.mp3`) synced with the landing dialogue, plus a subtle tap-to-hear fallback when browsers block unmuted autoplay.
+- **Natural Hindi + English Voice (`SwaraNeural`):** Powered by `/api/tts` (`edge-tts`) with Hinglish-to-Devanagari TTS normalization for natural pronunciation, plus **Live Voice Call** mode and browser `speechSynthesis` fallback.
+- **Multi-Provider Support:** Works out of the box via `/api/chat` (server-side Groq proxy), and supports **BYOK** (Groq, OpenAI, Gemini) with automatic provider detection.
+- **Live Code `▶ Preview`:** Render HTML/CSS/SVG code blocks inside a sandboxed preview iframe directly in chat.
+- **Power Tools:** `Ctrl + K` Command Palette, `/` slash commands, **Prompt Polish (`✨`)**, **File & Image Attach (`📎`)**, **Explore Personas**, **Profile Drawer** (with photo upload), and **`.md` Chat Export**.
+- **Serverless Abuse Protection:** `/api/chat` enforces per-IP rate limiting (`20 req/min`), message count/length caps, and `max_tokens` clamping.
 
-The interface is designed to feel lively and focused: glowing ember colors, animated particles, a moving orb, quick-start prompts, and a chat layout that adapts to smaller screens.
+---
 
-## 🌟 Features
+## 🔒 Privacy & Session Architecture
 
-- **Fast AI conversations** through the Groq Chat Completions API
-- **Two GPT-OSS model options:**
-  - GPT-OSS 120B — `openai/gpt-oss-120b`
-  - GPT-OSS 20B — `openai/gpt-oss-20b`
-- **Text-to-speech playback** with the voices available in your browser and on your device
-- **Ava-first voice selection:** Selvi prefers Microsoft Ava when the browser makes that voice available, then tries other natural-sounding English voices
-- **Voice controls** to turn speech on or off and stop playback
-- **Conversation controls** to start a new chat and clear the current conversation
-- **Quick prompts** to help start a conversation
-- **Animated interface** with a particle background, custom cursor, and glowing orb
-- **Responsive layout** that adjusts for smaller screens
-- **No build step or backend required**
+- **Browser-Memory Sessions:** Chats, sign-in details, and any user-entered API keys stay strictly in **browser RAM** for the active tab and clear on page refresh (no `localStorage` or `sessionStorage`).
+- **Google Sign-In & Guest Mode:** Sign in via **Google Identity Services** or jump straight in as a Guest.
+- **Server-Side Key Protection:** Selvi's `GROQ_API_KEY` stays strictly on the server in `api/chat.py` and is never exposed to frontend JavaScript.
+- **Third-Party Processing:** Your chat messages are sent to **Groq** (or your chosen AI provider) to generate replies, and to `/api/tts` when voice playback is enabled.
 
-## 🧰 Built with
+---
 
-- **HTML** for the app structure
-- **CSS** for the layout, responsive styling, and animations
-- **Vanilla JavaScript** for chat, model selection, and voice playback
-- **Groq API** for AI responses
-- **Web Speech API** for browser-based text-to-speech
-
-## 📁 Project structure
+## 📁 Project Structure
 
 ```text
 Selvi/
-├── index.html
-├── script.js
-├── style.css
-└── lava-lamp-like-s-0ssb74egkgtyn6ij-removebg-preview.png
+├── api/
+│   ├── chat.py          # Vercel Python serverless proxy (Groq + rate limit + Google Client ID)
+│   └── tts.py           # Vercel Python serverless TTS endpoint (edge-tts / SwaraNeural)
+├── assets/
+│   └── intro-1..4.mp3   # Pre-generated Swara intro audio clips
+├── index.html           # Landing stage, Floating Orb workspace, drawers & Command Palette
+├── style.css            # Dual-theme styling, animations & responsive mobile layout
+├── script.js            # Chat streaming, TTS pipeline, Markdown + ▶ Preview, Google Sign-In
+├── dev_server.py        # Local Python dev server (static + /api/chat + /api/tts)
+├── requirements.txt     # Python dependencies (edge-tts)
+└── .env.example         # Example environment variables
 ```
-
-- `index.html` — the main page and chat interface
-- `style.css` — visual design, animations, and mobile layout
-- `script.js` — chat requests, model switching, API-key entry, and speech playback
-- `lava-lamp-like-s-0ssb74egkgtyn6ij-removebg-preview.png` — Selvi’s visual asset
-
-## 🚀 Run Selvi
-
-### 1. Get a Groq API key
-
-Create a key in the [Groq Console](https://console.groq.com/keys). Keep it private.
-
-### 2. Open the app
-
-Download or clone this repository, then open `index.html` in a modern browser. Selvi will show a setup screen where you can paste your Groq API key.
-
-If opening the file directly causes a browser request error, open the project with a local static preview tool such as VS Code Live Server.
-
-### 3. Start chatting
-
-Choose a model from the sidebar, type a message, and press **Enter** to send it. Use **Shift + Enter** to add a new line. Try one of the suggested prompts to get started.
-
-Use the voice controls to turn spoken replies on or off, or stop speech that is already playing. Select **New Conversation** to clear the current chat and start fresh.
-
-## 🌐 Publish with GitHub Pages
-
-1. Push the project files to a GitHub repository.
-2. Open the repository’s **Settings → Pages**.
-3. Choose the branch and root folder that contain `index.html`.
-4. Save the settings and open the published page when GitHub Pages provides its link.
-
-Each person using the published site must enter their own Groq API key.
-
-## 🔐 API key and privacy
-
-Selvi does **not** include an API key in the project files or save the key after the page session. The key stays in the page’s memory while Selvi is open and is sent directly from the browser to Groq.
-
-Because the request runs in the browser, the key can be inspected by someone using that page. A public GitHub Pages deployment should ask each visitor for their own key; do not put your personal key in the repository or share it with visitors.
-
-If a key was previously hard-coded into a public or shared copy, revoke it and create a new one.
-
-## 🗣️ About voice playback
-
-Selvi uses the voices exposed by the current browser and device. It tries Microsoft Ava first when available, then other English natural-sounding voices. If Ava does not appear in the browser’s voice list, Selvi uses an available fallback voice.
-
-Voice availability and sound can differ between browsers and devices. The text-to-speech feature reads replies aloud; it does not record microphone audio.
-
-## 🧯 Troubleshooting
-
-- **The chat does not respond:** Check your internet connection and make sure the API key is valid.
-- **The browser reports a request error:** Try opening the page through a local static preview tool rather than directly from a file.
-- **Ava is not selected:** Your browser may not expose Ava to web apps. Selvi will use another available voice.
-- **The voice sounds different on another device:** Speech voices are provided by the browser and operating system, so the available options vary.
-- **The key prompt appears again:** The key is kept only in memory for the current page session. Reloading or closing the page clears it.
 
 ---
 
-<div align="center">
+## 🚀 Run Locally
 
-### Selvi — think fast, speak naturally. 🔥
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Configure `.env`** (copy `.env.example` to `.env`):
+   ```env
+   GROQ_API_KEY=your_groq_api_key_here
+   GOOGLE_CLIENT_ID=your_google_oauth_client_id_here
+   ```
+3. **Start the local dev server:**
+   ```bash
+   python dev_server.py
+   ```
+   Open `http://127.0.0.1:8000` in your browser.
 
-</div>
+---
+
+## ☁️ Deploy to Vercel
+
+1. Import the repository on Vercel with **Application Preset: `Other`**.
+2. Add `GROQ_API_KEY` (and optionally `GOOGLE_CLIENT_ID`) under **Project Settings → Environment Variables**.
+3. Deploy — Vercel serves the static frontend and automatically builds `api/chat.py` and `api/tts.py` as Python serverless functions.

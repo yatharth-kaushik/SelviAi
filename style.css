@@ -439,8 +439,8 @@ body.state-speaking .orb-aura{background:radial-gradient(circle,rgba(245,158,11,
 .code-btns{display:flex;gap:6px}
 .code-btn{padding:3px 9px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#e2e4f6;font-family:var(--font-mono);font-size:10.5px;cursor:pointer}
 .code-btn:hover{background:rgba(255,255,255,0.1)}
-.code-wrap pre{margin:0;padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.55}
-.code-preview-frame{width:100%;height:220px;border:none;border-top:1px solid rgba(255,255,255,0.1);background:#fff}
+.code-wrap pre{margin:0;padding:12px 14px;max-height:180px;overflow:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.55}
+.code-preview-frame{width:100%;height:200px;border:none;border-top:1px solid rgba(255,255,255,0.1);background:#fff}
 
 .msg-actions{display:flex;gap:6px;margin-top:8px}
 .mact-btn{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--pill-bg);color:var(--text-2);font-family:var(--font-mono);font-size:10.5px;cursor:pointer;transition:all .15s}
@@ -456,7 +456,7 @@ body.state-speaking .orb-aura{background:radial-gradient(circle,rgba(245,158,11,
 .iw{max-width:860px;margin:0 auto;position:relative}
 .composer-row{display:flex;align-items:center;gap:14px}
 .io{
-  flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;
+  flex:1;min-width:0;max-width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;
   border-radius:999px;background:var(--surface-strong);border:1px solid var(--border);
   box-shadow:var(--shadow);backdrop-filter:blur(18px);transition:border-color .2s;
 }
@@ -474,7 +474,7 @@ body.state-speaking .orb-aura{background:radial-gradient(circle,rgba(245,158,11,
 @keyframes pulseRec{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .comp-icon{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--text-2);cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .comp-icon:hover{color:var(--text);background:var(--pill-bg)}
-#ui{flex:1;border:none;outline:none;background:transparent;resize:none;color:var(--text);font-family:var(--font-sans);font-size:14.5px;line-height:1.5;padding:6px 4px;max-height:140px}
+#ui{flex:1;min-width:0;width:0;border:none;outline:none;background:transparent;resize:none;color:var(--text);font-family:var(--font-sans);font-size:14.5px;line-height:1.5;padding:6px 4px;max-height:140px}
 #ui::placeholder{color:var(--text-2);opacity:.75}
 #sb2{
   width:38px;height:38px;border-radius:50%;border:none;background:var(--accent-grad);
@@ -590,6 +590,11 @@ body.state-speaking .orb-aura{background:radial-gradient(circle,rgba(245,158,11,
   .tbl,.tbr{gap:6px}
   .pill-group{padding:5px 9px;gap:5px}
   #is,.ci{padding-left:14px;padding-right:14px}
+  .composer-row{gap:8px}
+  .io{gap:4px;padding:6px 8px}
+  .comp-circle{width:32px;height:32px}
+  .comp-icon{width:28px;height:28px}
+  #sb2{width:34px;height:34px}
   .wlc-grid{grid-template-columns:1fr;max-width:320px}
   .ubub{max-width:86%}
   .voice-float-btn{display:none !important}
