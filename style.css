@@ -120,6 +120,7 @@ body.theme-light .bg-ribbons{opacity:.82}
 .cta-btn{
   padding:10px 20px;border-radius:999px;border:none;background:var(--accent-grad);
   color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
   cursor:pointer;box-shadow:0 10px 28px rgba(99,102,241,0.35);transition:all .18s;
 }
 .cta-btn.lg{padding:13px 26px;font-size:14px}
@@ -133,9 +134,11 @@ body.theme-light .bg-ribbons{opacity:.82}
 .ghost-btn.lg{padding:13px 22px;font-size:14px}
 .ghost-btn:hover{border-color:var(--border-strong);transform:translateY(-2px)}
 .g-badge{
-  width:20px;height:20px;border-radius:50%;background:var(--accent-grad);
-  color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;
+  width:22px;height:22px;border-radius:50%;background:var(--accent-grad);
+  color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;flex-shrink:0;
 }
+.cta-btn .g-badge{background:#fff;color:#4f46e5;box-shadow:0 2px 6px rgba(0,0,0,0.18)}
+#skip-intro-btn[hidden]{display:none}
 .accent-word{color:var(--accent)}
 .italic{font-style:italic}
 .mono-dim{font-family:var(--font-mono);font-size:11px;color:var(--text-2)}
